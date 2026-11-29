@@ -1,131 +1,151 @@
-﻿level,No.,技名
-1,1,波（大皿）
-1,2,どじょうすくい
-1,3,けん玉つみき灯台
-1,4,中皿おとし玉
-1,5,フラフープ（大皿）
-1,6,つるし～両手キャッチ
-1,7,手のせ大皿ウォーク5歩
-1,8,手のせ大皿スクワット
-1,9,手のせ大皿
-1,10,手のせ大皿ホップ
-2,1,ろうそく
-2,2,大皿
-2,3,小皿～大皿～中皿
-2,4,手のせ大皿～けんけんぱ
-2,5,野球
-2,6,たこやき
-2,7,手のせ大皿～けん
-2,8,もしかめ11回
-2,9,手拍子つるし持ち
-2,10,とめけん（まわしけん可）
-3,1,ず～まスロー大皿
-3,2,飛行機
-3,3,日本一周
-3,4,世界一周
-3,5,もしかめ10回以上～けん
-3,6,灯台～さかおとし
-3,7,すくいけん
-3,8,ふりけん
-3,9,とめけん（まわしけん可）～たけとんぼ
-3,10,ダウンスパイク
-4,1,とめけん～たけとんぼバンジーけんフリップけん
-4,2,はねけん
-4,3,ヨーロッパ一周
-4,4,すくいけんファストハンド
-4,5,中皿さかおとし
-4,6,1回転灯台～けん
-4,7,うぐいす～回転けん
-4,8,月面着陸～1回転さかおとし
-4,9,フラミンゴ足たこやき
-4,10,レジェンド
-5,1,うずしおふりけん
-5,2,はねけん～うらはねけん
-5,3,USA一周
-5,4,ワールウィンド
-5,5,ジャグル大皿～けん
-5,6,たけうま～1回転さかおとし
-5,7,中皿極意～回転けん
-5,8,うら月面～月面～灯台～さかおとし
-5,9,タップ1回転イン
-5,10,宇宙遊泳
-6,1,ジャグルとめけん
-6,2,飛行機～1.5回転スワップけん
-6,3,うら1回転灯台～うら灯台とんぼ返り～うら1回転さかおとし
-6,4,ダブルワールウィンド
-6,5,2回転風車けん
-6,6,たけうまとんぼ返り～1回転さかおとし
-6,7,2回転飛行機～2回転はねけん
-6,8,うら月面～1回転クッションタップうら月面～さかおとし
-6,9,足けん
-6,10,稲妻おとしスワップけん
-7,1,タップジャグルけん
-7,2,飛行機～1.5回転スワップジャグルけん
-7,3,ふち一周～回転けん
-7,4,うぐいす～けんフリップうぐいす～回転けん
-7,5,1回転灯台～タップ灯台往復～けん
-7,6,アンダーバード～遠心力アンダーバード～ろうそくアンダーバード～さかおとし
-7,7,ウィング渡り～回転けん
-7,8,ダウンスパイク ファストハンド一周
-7,9,もしかめ100回以上～けん
-7,10,1回転灯台～スワップトス灯台～すくいけんファストハンド
-8,1,2タップジャグルけん
-8,2,飛行機～1.5回転スワップジャグルうぐいす～回転けん
-8,3,灯台とんぼ返り1-2-3～けん
-8,4,マテオチャンス
-8,5,ジャグル～2ジャグルけん～3ジャグルけん
-8,6,3回転風車うぐいす～回転けん
-8,7,たけうま渡り～まさかり渡り～けん
-8,8,中皿極意～中皿極意 地球まわし～うら中皿極意地球まわし～回転けん
-8,9,1回転アームバウンス トスアームバウンス 1回転さかおとし
-8,10,けんフリップスワップ すくいけんファストハンド
-9,1,ジャグル10回以上 →けん
-9,2,飛行機～ビッグタップ×2→スワップジャグルけん
-9,3,ワールウィンド1-2-3
-9,4,3回転けんフリップ→うら3回転けん フリップジャグルけん
-9,5,飛行機～1.5スワップ風車1.5回転トスイン
-9,6,たけうま渡り～うぐいすの谷渡り～回転けん
-9,7,ウィング渡り～中皿極意～回転けん
-9,8,飛行機～3.5回転フリップ スワップ3.5回転 けんフリップジャグル ダウンスパイク
-9,9,フロアけん先タップおこし 中皿～ダウンスパイク
-9,10,胡蝶の舞けんフリップ フリップふりけん
-10,1,飛行機～クッションタップ スワップゴースト トス タップフリップスワップ トスクッション タップイン
-10,2,3回転けんフリップ→3回転けんフリップ ジャグル3.5回転トスイン
-10,3,スパイク～ヒッピー3回転 フリップスワップけん
-10,4,飛行機～4タップスワップ1.5回転トスイン
-10,5,けんフリップトスクラウド バウンスジャグル けんフリップけん
-10,6,3タップ3回転けん フリップジャグルけん
-10,7,たけうまころがし～1回転さかおとし
-10,8,前ふりバックワードうら月面～1.5回転バックフリップ月面～1.5回転バックフリップうら月面～1回転スワップけん
-10,9,フラミンゴふりけん～フラミンゴワールウィンド（持ち手側の足の下）
-10,10,風車トス灯台～うら灯台 とんぼ返りインスタ3回転 フリップスワップ風車けん
-11,1,けんフリップ→2回転けんフリップジャグル 3回転けんフリップけん
-11,2,うぐいす～うらトスタップ スワップけんフリップ うぐいす～回転けん
-11,3,クッションタップスワップ 2回転トスクッションタップ スワップ3回転トスクッション タップスワップけん
-11,4,けんフリップうらけん フリップトスタップスワップ うらトスタップスワップけん
-11,5,たけうまとんぼ返り1-2-3～1回転さかおとし
-11,6,ビッグタップ×2→ ジャグル中皿極意～ ダウンスパイクファストハンド
-11,7,4タップジャグル けんフリップうぐいす～回転けん
-11,8,プルアップタップうら2回転 スワップゴーストトスタップ うら2回転うら月面～ タップうら2回転スワップけん
-11,9,中皿極意～たけうま渡り～中皿極意～ダウンスパイク
-11,10,すくいけん～3回転 フリップすくいけん ペンギンファストハンド
-12,1,稲妻はやて1回転 すくいけんファストハンド
-12,2,6タップスワップトス灯台 インスタ3回転フリップ スワップ3回転けん フリップジャグルけん
-12,3,月面バレルロール1-2-3～さかおとし
-12,4,飛行機1.5回転スワップ けんフリップフリップ フリップ1.5回転トスイン
-12,5,飛行機～3タップスワップ うら2.5回転トスタップ スワップうら3.5回転トスイン
-12,6,灯台とんぼ返りインスタ うらとんぼ返り1-2-3～けん
-12,7,うらたけうま～4回転 うらたけうまとんぼ返り～1回転さかおとし
-12,8,飛行機～4タップスワップ うら風車ダウンスパイク ファストハンド
-12,9,ピルエットつるしとめけん
-12,10,タンブリッジウェルズ一周
-13,1,けんフリップジャグルけん フリップフリップジャグルけん フリップフリップフリップけん
-13,2,ビッグタップ×4 →ジャグルゴースト すくいけんファストハンド
-13,3,2タップ灯台～ 4タップ灯台～ 6タップ灯台～けん
-13,4,うぐいす～トス2タップスワップ 1.5回転けんフリップジャグル 2回転うら風車1.5回転 けんフリップジャグルトス2タップ スワップうぐいす～ダウンスパイク
-13,5,1回転月面～ 6タップ1回転月面～ 1回転さかおとし
-13,6,タップ1.5回転スワップ 中皿極意～トスタップ1.5回スワップ中皿極意 ～ダウンスパイク
-13,7,ウィング～ジャグル3回転 けんフリップジャグル ウィング～回転けん
-13,8,前ふりバックワードうら月面～ タップ1.5回転→タップスワップ けんフリップトスタップ1.5回転 →タップバックワードうら月面 ～1回転クッションタップイン
-13,9,スパイク～ワールウィンド アラウンドバックけん グリップキャッチスパイク
-13,10,3回転けんフリップ3回転 けんフリップ3回転トス すくいけんファストハンド
+﻿Level,No,技名,英語技名
+1,1,波（大皿）,Wave (Big cup)
+1,2,どじょうすくい,Scooping airplane
+1,3,けん玉つみき灯台,Lazy lighthouse
+1,4,中皿おとし玉,Tama drop base cup catch
+1,5,フラフープ（大皿）,Hula hoop (Big cup)
+1,6,つるし～両手キャッチ,"Hanging, Two hand catch"
+1,7,手のせ大皿ウォーク5歩,"Easy big cup, Walk 5 steps"
+1,8,手のせ大皿スクワット,"Easy big cup, Squat"
+1,9,手のせ大皿,Easy big cup
+1,10,手のせ大皿ホップ,"Easy big cup, Hop"
+2,1,ろうそく,Candlestick
+2,2,大皿,Big cup
+2,3,小皿～大皿～中皿,"Small cup, Big cup, Base cup"
+2,4,手のせ大皿～けんけんぱ,"Easy big cup, Hopscotch"
+2,5,野球,Baseball
+2,6,たこやき,Takoyaki
+2,7,手のせ大皿～けん,"Easy big cup, Spike"
+2,8,もしかめ11回,Moshikame x 11
+2,9,手拍子つるし持ち,Hanging clap catch
+2,10,とめけん（まわしけん可）,Pull up spike (Spin or No spin)
+3,1,ず～まスロー大皿,"Tama grip, Throw to big cup"
+3,2,飛行機,Airplane
+3,3,日本一周,Around Japan
+3,4,世界一周,Around the world
+3,5,もしかめ10回以上～けん,"Moshikame x 10 or more, Spike"
+3,6,灯台～さかおとし,"Lighthouse, In"
+3,7,すくいけん,Stuntplane
+3,8,ふりけん,Swing spike
+3,9,とめけん（まわしけん可）～たけとんぼ,"Pull up spike (Spin or No spin), Flying top"
+3,10,ダウンスパイク,Downspike
+4,1,とめけん～たけとんぼバンジーけんフリップけん,"Spike, Flying top bungee kenflip spike"
+4,2,はねけん,Jumping stick
+4,3,ヨーロッパ一周,Around Europe
+4,4,すくいけんファストハンド,Stuntplane fasthand
+4,5,中皿さかおとし,"Base cup, Airplane in"
+4,6,1回転灯台～けん,"1 turn lighthouse, Tradespike"
+4,7,うぐいす～回転けん,"Bird, Flip spike"
+4,8,月面着陸～1回転さかおとし,"Lunar, Flip in"
+4,9,フラミンゴ足たこやき,Flamingo takoyaki on foot
+4,10,レジェンド,"Airplane, Base cup, Downspike"
+5,1,うずしおふりけん,Whirlpool spike
+5,2,はねけん～うらはねけん,"Jumping stick, Inward jumping stick"
+5,3,USA一周,Around USA
+5,4,ワールウィンド,Whirlwind
+5,5,ジャグル大皿～けん,"Juggle big cup, Spike"
+5,6,たけうま～1回転さかおとし,"Stilt, Flip in"
+5,7,中皿極意～回転けん,"Handlestall, 1 turn spike"
+5,8,うら月面～月面～灯台～さかおとし,"Inward lunar, Lunar, Lighthouse, In"
+5,9,タップ1回転イン,Tap flip in
+5,10,宇宙遊泳,Spacewalk
+6,1,ジャグルとめけん,Juggle spike
+6,2,飛行機～1.5回転スワップけん,"Airplane, 1.5 swap spike"
+6,3,うら1回転灯台～うら灯台とんぼ返り～うら1回転さかおとし,"Inward 1 turn lighthouse, Inward lighthouse flip, Inward flip in"
+6,4,ダブルワールウィンド,Double whirlwind
+6,5,2回転風車けん,Double gunslinger spike
+6,6,たけうまとんぼ返り～1回転さかおとし,"Stilt flip, Flip in"
+6,7,2回転飛行機～2回転はねけん,"2 turn airplane, Double jumping stick"
+6,8,うら月面～1回転クッションタップうら月面～さかおとし,"Inward lunar, Flip cushion tap inward lunar, In"
+6,9,足けん,Foot spike
+6,10,稲妻おとしスワップけん,Lightning drop swap spike
+7,1,タップジャグルけん,Tap juggle spike
+7,2,飛行機～1.5回転スワップジャグルけん,"Airplane, 1.5 swap juggle spike"
+7,3,ふち一周～回転けん,"Around stall, 1 turn spike"
+7,4,うぐいす～けんフリップうぐいす～回転けん,"Bird, Kenflip bird, 1 turn spike"
+7,5,1回転灯台～タップ灯台往復～けん,"1 turn lighthouse, Tap lighthouse, Reverse tap lighthouse, Tradespike"
+7,6,アンダーバード～遠心力アンダーバード～ろうそくアンダーバード～さかおとし,"Kengrip underbird, Pressure underbird, Candle grip underbird, Swap in"
+7,7,ウィング渡り～回転けん,"Wing over the valley, 1 turn spike"
+7,8,ダウンスパイク ファストハンド一周,Around downspike fasthand
+7,9,もしかめ100回以上～けん,"Moshikame x 100 or more, Spike"
+7,10,1回転灯台～スワップトス灯台～すくいけんファストハンド,"1 turn lighthouse, Swap toss lighthouse, Stuntplane fasthand"
+8,1,2タップジャグルけん,2 tap juggle spike
+8,2,飛行機～1.5回転スワップジャグルうぐいす～回転けん,"Airplane, 1.5 swap juggle bird, 1 turn spike"
+8,3,灯台とんぼ返り1-2-3～けん,"1-2-3 lighthouse flip, Tradespike"
+8,4,マテオチャンス,Kenflip juggle kenflip juggle spike
+8,5,ジャグルけん～2ジャグルけん～3ジャグルけん,"Juggle spike, 2 juggle spike, 3 juggle spike"
+8,6,3回転風車うぐいす～回転けん,"3 gunslinger bird, 1 turn spike"
+8,7,たけうま渡り～まさかり渡り～けん,"Stilt over the valley, Axe over the valley, Tradespike"
+8,8,中皿極意～中皿極意 地球まわし～うら中皿極意地球まわし～回転けん,"Handlestall, Earth turn handlestall, Inward earth turn handlestall, 1 turn spike"
+8,9,1回転アームバウンス トスアームバウンス 1回転さかおとし,1 turn arm bounce swap toss arm bounce flip in
+8,10,けんフリップスワップ すくいけんファストハンド,Kenflip swap stuntplane fasthand
+9,1,ジャグル10回以上 →けん,10 or more juggle -> spike
+9,2,飛行機～ビッグタップ×2→スワップジャグルけん,"Airplane, Big tap x 2 -> swap juggle spike"
+9,3,ワールウィンド1-2-3,1-2-3 whirlwind
+9,4,3回転けんフリップ→うら3回転けん フリップジャグルけん,3 kenflip -> inward 3 kenflip juggle spike
+9,5,飛行機～1.5スワップ風車1.5回転トスイン,"Airplane, 1.5 swap gunslinger 1.5 toss in"
+9,6,たけうま渡り～うぐいすの谷渡り～回転けん,"Stilt over the valley, Swap bird over the valley, 1 turn spike"
+9,7,ウィング渡り～中皿極意～回転けん,"Wing over the valley, Handlestall, 1 turn spike"
+9,8,飛行機～3.5回転フリップ スワップ3.5回転 けんフリップジャグル ダウンスパイク,"Airplane, 3.5 flip swap 3.5 kenflip juggle downspike"
+9,9,フロアけん先タップおこし 中皿～ダウンスパイク,"Floor spike tap spike hold, Downspike"
+9,10,胡蝶の舞けんフリップ フリップふりけん,Mooncircle mooncircle kenflip-flip swing spike
+10,1,飛行機～クッションタップ スワップゴーストトス タップフリップスワップ トスクッションタップイン,"Airplane, Cushion tap swap ghost toss tap flip swap toss cushion tap in"
+10,2,3回転けんフリップ→3回転けんフリップ ジャグル3.5回転トスイン,3 kenflip -> 3 kenflip juggle 3.5 toss in
+10,3,スパイク～ヒッピー3回転 フリップスワップけん,"Spike, Hippie 3 flip swap spike"
+10,4,飛行機～4タップスワップ 1.5回転トスイン,"Airplane, 4 tap swap 1.5 toss in"
+10,5,けんフリップトスクラウド バウンスジャグル けんフリップけん,Kenflip toss cloud bounce juggle kenflip spike
+10,6,3タップ3回転けん フリップジャグルけん,3 tap 3 kenflip juggle spike
+10,7,たけうまころがし～1回転さかおとし,"Around the ken, Flip in"
+10,8,前ふりバックワードうら月面～1.5回転バックフリップ月面～1.5回転バックフリップうら月面～1回転スワップけん,"Backward inward lunar, 1.5 backflip lunar, 1.5 backflip inward lunar, Flip swap spike"
+10,9,フラミンゴふりけん～フラミンゴワールウィンド（持ち手側の足の下）,"Flamingo swing spike, Flamingo whirlwind (Under playing side leg)"
+10,10,風車トス灯台～うら灯台 とんぼ返りインスタ3回転 フリップスワップ風車けん,"Gunslinger toss lighthouse, Inward lighthouse flip insta 3 flip swap gunslinger spike"
+11,1,けんフリップ→2回転 けんフリップジャグル 3回転けんフリップけん,Kenflip -> 2 kenflip juggle 3 kenflip spike
+11,2,うぐいす～うらトスタップ スワップけんフリップ うぐいす～回転けん,"Bird, Inward toss tap swap kenflip bird, 1 turn spike"
+11,3,クッションタップスワップ 2回転トスクッション タップスワップ3回転トスクッション タップスワップけん,Cushion tap swap 2 toss cushion tap swap 3 toss cushion tap swap spike
+11,4,けんフリップうらけん フリップトスタップスワップ うらトスタップスワップけん,Kenflip inward kenflip toss tap swap inward toss tap swap spike
+11,5,たけうまとんぼ返り1-2-3～1回転さかおとし,"Stilt flip 1-2-3, Flip in"
+11,6,ビッグタップ×2→ ジャグル中皿極意～ ダウンスパイクファストハンド,"Big tap x 2 -> juggle handlestall, Downspike fasthand"
+11,7,4タップジャグル けんフリップうぐいす～回転けん,"4 tap juggle kenflip bird, 1 turn spike"
+11,8,プルアップタップうら2回転 スワップゴーストトスタップ うら2回転うら月面～ タップうら2回転スワップけん,"Pull up tap inward 2 flip swap ghost toss tap inward 2 flip inward lunar, Tap inward 2 flip swap spike"
+11,9,中皿極意～たけうま渡り～中皿極意～ダウンスパイク,"Handlestall, Swap stilt over the valley, Swap handlestall, Downspike"
+11,10,すくいけん～3回転 フリップすくいけん ペンギンファストハンド,"Stuntplane, 3 flip stuntplane penguin fasthand"
+12,1,稲妻はやて1回転 すくいけんファストハンド,1.5 gooncircle 1 turn stuntplane fasthand
+12,2,6タップスワップトス灯台 インスタ3回転フリップ スワップ3回転けん フリップジャグルけん,6 tap swap toss lighthouse insta 3 flip swap 3 kenflip juggle spike
+12,3,月面バレルロール1-2-3～さかおとし,"1-2-3 lunar barrel roll, In"
+12,4,飛行機～1.5回転スワップ けんフリップフリップ フリップ1.5回転トスイン,"Airplane, 1.5 swap kenflip-flip-flip 1.5 toss in"
+12,5,飛行機～3タップスワップ うら2.5回転トスタップ スワップうら3.5回転トスイン,"Airplane, 3 tap swap inward 2.5 toss tap swap inward 3.5 toss in"
+12,6,灯台とんぼ返りインスタ うらとんぼ返り1-2-3～けん,"1-2-3 lighthouse flip insta inward lighthouse flip, Tradespike"
+12,7,うらたけうま～4回転 うらたけうまとんぼ返り～1回転さかおとし,"Inward stilt, 4 inward stilt flip, Flip in"
+12,8,飛行機～4タップスワップ うら風車ダウンスパイク ファストハンド,"Airplane, 4 tap swap inward gunslinger downspike fasthand"
+12,9,ピルエットつるしとめけん,Pirouette hanging spike
+12,10,タンブリッジウェルズ一周,Around Tunbridge Wells
+13,1,けんフリップジャグルけん フリップ フリップ ジャグル けん フリップ フリップ フリップ けん,Kenflip juggle kenflip-flip juggle kenflip-flip-flip spike
+13,2,ビッグタップ×4 →ジャグルゴースト すくいけんファストハンド,Big tap x 4 -> juggle ghost stuntplane fasthand
+13,3,2タップ灯台～ 4タップ灯台～ 6タップ灯台～けん,"2 tap lighthouse, 4 tap lighthouse, 6 tap lighthouse, Tradespike"
+13,4,うぐいす～トス2タップスワップ 1.5回転けんフリップジャグル 2回転うら風車1.5回転 けんフリップジャグルトス2タップ スワップうぐいす～ダウンスパイク,"Bird, Toss 2 tap swap 1.5 kenflip juggle 2 inward gunslinger 1.5 kenflip juggle toss 2 tap swap bird, Downspike"
+13,5,1回転月面～ 6タップ1回転月面～ 1回転さかおとし,"1 turn lunar, 6 tap flip lunar, 1 turn in"
+13,6,タップ1.5回転スワップ 中皿極意～トスタップ 1.5回スワップ中皿極意 ～ダウンスパイク,"Tap 1.5 swap handlestall, Toss tap 1.5 swap handlestall, Downspike"
+13,7,ウィング～ジャグル3回転 けんフリップジャグル ウィング～回転けん,"Wing, Juggle 3 kenflip juggle wing, 1 turn spike"
+13,8,前ふりバックワードうら月面～ タップ1.5回転→タップスワップ けんフリップトスタップ1.5回転 →タップバックワードうら月面 ～1回転クッションタップイン,"Backward inward lunar, Tap 1.5 -> tap swap kenflip toss tap 1.5 -> tap backward inward lunar, Flip cushion tap in"
+13,9,スパイク～ワールウィンド アラウンドバックけん グリップキャッチスパイク,"Spike, Whirlwind around-the-back kengrip catch spike"
+13,10,3回転けんフリップ3回転 けんフリップ3回転トス すくいけんファストハンド,3 kenflip 3 kenflip 3 toss stuntplane fasthand
+14,1,ビッグタップ3タップ ジャグルけんフリップ 3回転けんフリップけん,Big tap 3 tap juggle kenflip 3 kenflip spike
+14,2,5回転はねけん ～うら5回転はねけん,"5 jumping stick, Inward 5 jumping stick"
+14,3,うら月面～フォワードタップ3回転 フリップスワップ3回転けんフリップ うら3回転トスうら月面 ～フォワード タップ3回転フリップスワップけん,"Inward lunar, Forward tap 3 flip swap 3 kenflip inward 3 toss inward lunar, Forward tap 3 flip swap spike"
+14,4,飛行機～8タップスワップ けんフリップダウン スパイクファストハンド,"Airplane, 8 tap swap kenflip downspike fasthand"
+14,5,3タップ灯台インスタ3回転灯台 とんぼ返りインスタトスアーム バウンスうら3回転アーム灯台 ～すくいけんファストハンド,"3 tap lighthouse insta 3 lighthouse flip insta toss arm bounce inward 3 flip arm lighthouse, Stuntplane fasthand"
+14,6,飛行機～10タップジャグル 中皿極意～回転けん,"Airplane, 10 tap juggle handlestall, 1 turn spike"
+14,7,大皿極意～トス灯台インスタ スワップ3回転けんフリップ トス灯台インスタスワップ 小皿極意～回転けん,"Big wing, Toss lighthouse insta swap 3 kenflip toss lighthouse insta swap small wing, 1 turn spike"
+14,8,たけうま～タイフーン 3回転たけうまとんぼ返り～ タイフーン1回転 さかおとし,"Stilt, Typhoon 3 stilt flip, Typhoon flip in"
+14,9,2回転風車うぐいす～2回転風車 うぐいすの谷渡り～2回転風車 中皿極意～2回転風車けん,"2 gunslinger bird, 2 gunslinger bird over the valley, 2 gunslinger handlestall, 2 gunslinger spike"
+14,10,すくいけん～ 5回転すくいけんフリップ すくいけん ファストハンド,"Stuntplane, 5 stuntplane flip stuntplane fasthand"
+15,1,4回転うら月面～4回転 バックフリップうら月面 ～うら4回転さかおとし,"4 turn inward lunar, 4 back flip inward lunar, Inward 4 flip in"
+15,2,3回転けんフリップ 3フリップ3フリップ ジャグル 9タップスワップけん,3 kenflip - 3 flip - 3 flip juggle 9 tap swap spike
+15,3,すくいけん フリップ 1-2-3-4-5,1-2-3-4-5 stuntplane flip
+15,4,うら月面～リフティング うら3回転フリップジャグル ゴーストトスリフティング うら3回転うら月面～けん,"Inward lunar, Knee bounce inward 3 flip juggle ghost toss knee bounce inward 3 flip inward lunar, Tradespike"
+15,5,6タップスワップトス灯台インスタ 3回転灯台とんぼ返りインスタ スワップジャグル3回転けんフリップ 3回転フリップジャグル3回転けん フリップすくいけんファストハンド,6 tap swap toss lighthouse insta 3 lighthouse flip insta swap juggle 3 kenflip - 3 flip juggle 3 kenflip stuntplane fasthand
+15,6,ろうそく返しふち一周 ～回転けん,"Candle around stall, 1 turn spike"
+15,7,1回転灯台インスタ3回転フリップ 3タップ灯台インスタ3回転灯台 とんぼ返りインスタ3回転 フリップ3タップフリップイン,1 turn lighthouse insta 3 flip 3 tap lighthouse insta 3 lighthouse flip insta 3 flip 3 tap flip in
+15,8,ボッシュ 2026,Bosch 2026
+15,9,アーム着陸～玉トス アーム中皿極意～けん,"Arm landing, Tama toss arm handlestall, Spike"
+15,10,すくいけん～3回転すくいけんクッション フリップ タップ スワップ3回転 けんフリップ ジャグル2タップビッグタップ3タップ ジャグル3回転けんフリップジャグル 3回転けんフリップ3回転けんフリップ クッションタップすくいけんファストハンド,"Stuntplane, 3 stuntplane flip cushion tap swap 3 kenflip juggle 2 tap big tap 3 tap juggle 3 kenflip juggle 3 kenflip 3 kenflip cushion tap stuntplane fasthand"
