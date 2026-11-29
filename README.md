@@ -16,9 +16,9 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
     トリックリスト組み込み版。このバージョンは日本語のみで、Level13までです。
   -  [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/scoresheet/scoresheet.html)  
     トリックリストを組み込む前の本体データです。日本語↔英語の表示切り替えに対応しています。
-  - [技リスト組込みスクリプト（Python）](./scoresheet/build.py)  
+  - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/scoresheet/build.py)  
     毎年変わるトリックリストをscoresheetに組込むためのスクリプト。使い方はスクリプトの冒頭に書いてあります。
-  - [技リスト(csv)](./scoresheet/skills.csv)  
+  - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/scoresheet/skills.csv)  
     英語切り替えを追加する際には、4列目にトリックの英語表記が入ります。
 
 ### 2. 競技タイマー
