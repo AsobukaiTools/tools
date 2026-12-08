@@ -81,6 +81,8 @@ body.lock{overflow:hidden}
 .pi .u{flex:none}
 .btn.big{flex:1 1 auto;max-width:280px;font-size:16px;padding:12px 18px}
 #bLang{margin-right:6px}
+.bar .btn{white-space:normal;line-height:1.3;text-align:center}
+@media (max-width:430px){.bar{gap:6px;padding-left:8px;padding-right:8px}.bar .btn{padding:8px;font-size:13px}.bar .btn.big{padding:10px;font-size:14px}}
 .hd{flex-wrap:wrap;row-gap:4px}
 @media (min-width:900px){.wrap{max-width:1080px}#list{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}}
 </style>
@@ -101,7 +103,7 @@ body.lock{overflow:hidden}
 </div>
 
 <div class="bar">
-  <button class="btn p big" id="bPng" data-i="save">画像として保存</button>
+  <button class="btn p big" id="bPng" data-i="saveB">画像として保存</button>
   <button class="btn" id="bJson" data-i="json">JSON 保存・読込</button>
   <button class="btn" id="bReset" data-i="reset">リセット</button>
 </div>
@@ -138,7 +140,7 @@ body.lock{overflow:hidden}
    EDITION: 画面右上とPNG出力に表示される版名。ここだけ書き換えてください。
    例: const EDITION = "2027年度版";
    ====================================================== */
-const EDITION = "2026-2";
+const EDITION = "2026年度版（デモ）";
 
 /* 技リスト: [レベル, No., 技名, 英語名]。配布版ではビルドスクリプトが SKILLS_START〜SKILLS_END の間をCSVから生成したJSONに置換する（デモ用ダミー） */
 const SKILLS = /*SKILLS_START*/[
@@ -163,8 +165,8 @@ const BY={};SKILLS.forEach(k=>BY[k.key]=k);
 /* 表示言語（日本語/English）。英語名が空の技は日本語名を表示 */
 let LANG='ja';try{const l=localStorage.getItem('lang');if(l==='en'||l==='ja')LANG=l}catch(_){}
 const I18N={
-ja:{r1:'前半 Round 1',r2:'後半 Round 2',sub:'小計',hint:'技名をタップで選択・変更／右の枠をタップで ○⇄✕ ／行を長押ししてドラッグで並べ替え（PCはクリック長めで並び替え）',save:'画像として保存',json:'JSON 保存・読込',reset:'リセット',confirm:'もう一度タップで確定',pickT:n=>`${n}番目の技を選択`,search:'技名・No. で検索',clear:'この枠を空にする',close:'閉じる',jsonT:'構成の保存・読込（JSON）',fname:'構成名（ファイル名）',jdl:'ファイルに保存',choose:'ファイルを選択',pngsave:'画像を保存',ph:'＋ 技を選択',all:'すべて',used:'使用済み',loaded:'読み込みました',loadfail:'読み込めません: ',saved:'保存を実行しました',savefail:'保存できませんでした',pngHint:'スマホは画像を長押し、PCは右クリックでも保存できます',pngSaved:'保存を実行しました。保存されない場合は画像を長押しして保存してください',pngFail:'画像を長押しして保存してください',light:'☀ ライト',dark:'🌙 ダーク',pfmt:(a,b)=>`前半 ${a} + 後半 ${b}`},
-en:{r1:'Round 1',r2:'Round 2',sub:'Subtotal',hint:'Tap a skill to choose or change it · tap the box on the right to cycle ○ / ✕ / – · long-press a row and drag to reorder',save:'Save as image',json:'JSON Save / Load',reset:'Reset',confirm:'Tap again to confirm',pickT:n=>`Choose skill #${n}`,search:'Search name or No.',clear:'Clear this slot',close:'Close',jsonT:'Save / load setup (JSON)',fname:'Setup name (file name)',jdl:'Save to file',choose:'Choose file',pngsave:'Save image',ph:'+ Choose skill',all:'All',used:'Used',loaded:'Loaded',loadfail:'Could not load: ',saved:'Save started',savefail:'Could not save',pngHint:'On a phone, long-press the image to save it (right-click on a PC).',pngSaved:'Save started. If nothing was saved, long-press the image to save it.',pngFail:'Long-press the image to save it.',light:'☀ Light',dark:'🌙 Dark',pfmt:(a,b)=>`First ${a} + Second ${b}`}
+ja:{r1:'前半 Round 1',r2:'後半 Round 2',sub:'小計',hint:'技名をタップで選択・変更／右の枠をタップで ○⇄✕ ／行を長押ししてドラッグで並べ替え（PCはクリック長めで並び替え）',save:'画像として保存',saveB:'画像として\n保存',json:'JSON\n保存・読み込み',reset:'リセット',confirm:'もう一度\nタップで\n確定',pickT:n=>`${n}番目の技を選択`,search:'技名・No. で検索',clear:'この枠を空にする',close:'閉じる',jsonT:'構成の保存・読込（JSON）',fname:'構成名（ファイル名）',jdl:'ファイルに保存',choose:'ファイルを選択',pngsave:'画像を保存',ph:'＋ 技を選択',all:'すべて',used:'使用済み',loaded:'読み込みました',loadfail:'読み込めません: ',saved:'保存を実行しました',savefail:'保存できませんでした',pngHint:'スマホは画像を長押し、PCは右クリックでも保存できます',pngSaved:'保存を実行しました。保存されない場合は画像を長押しして保存してください',pngFail:'画像を長押しして保存してください',light:'☀ ライト',dark:'🌙 ダーク',pfmt:(a,b)=>`前半 ${a} + 後半 ${b}`},
+en:{r1:'Round 1',r2:'Round 2',sub:'Subtotal',hint:'Tap a skill to choose or change it · tap the box on the right to cycle ○ / ✕ / – · long-press a row and drag to reorder',save:'Save as image',saveB:'Save as\nimage',json:'JSON\nSave / Load',reset:'Reset',confirm:'Tap again\nto confirm',pickT:n=>`Choose skill #${n}`,search:'Search name or No.',clear:'Clear this slot',close:'Close',jsonT:'Save / load setup (JSON)',fname:'Setup name (file name)',jdl:'Save to file',choose:'Choose file',pngsave:'Save image',ph:'+ Choose skill',all:'All',used:'Used',loaded:'Loaded',loadfail:'Could not load: ',saved:'Save started',savefail:'Could not save',pngHint:'On a phone, long-press the image to save it (right-click on a PC).',pngSaved:'Save started. If nothing was saved, long-press the image to save it.',pngFail:'Long-press the image to save it.',light:'☀ Light',dark:'🌙 Dark',pfmt:(a,b)=>`First ${a} + Second ${b}`}
 };
 const tr=(k,...a)=>{const v=I18N[LANG][k];return typeof v==='function'?v(...a):v};
 const nm=k=>LANG==='en'&&k.en?k.en:k.name;
@@ -180,7 +182,7 @@ const sub=r=>slots.slice(r*5,r*5+5).reduce((a,s)=>a+pts(s),0);
 function render(){
   let h='';
   for(let i=0;i<10;i++){
-    if(i%5===0){const r=i/5;h+=`${r?'</div>':''}<div class="col"><div class="sec"><b>${r?tr('r2'):tr('r1')}</b><span>${tr('sub')}<em>${sub(r)}</em></span></div>`}
+    if(i%5===0){const r=i/5;h+=`${r?'</div>':''}<div class="col"><div class="sec"><b>${r?tr('r2'):tr('r1')}</b></div>`}
     const s=slots[i],k=s&&BY[s.id];
     h+=`<div class="row${drag&&drag.i===i?' drag':''}" data-i="${i}"><span class="idx">${i+1}</span>`+
     `<button class="sk" data-act="pick">${k?`<i class="lv" style="--l:${k.level}">Lv${k.level}-${k.no}</i><span class="nm">${esc(nm(k))}</span>`:`<span class="ph">${tr('ph')}</span>`}</button>`+
@@ -362,7 +364,7 @@ function makePNG(){
   let y=P+110;
   for(let r=0;r<2;r++){
     T(r?tr('r2'):tr('r1'),P,y+20,`700 20px ${F}`,'#14171c');
-    T(tr('sub')+' '+sub(r),W-P,y+20,`700 20px ${F}`,'#14171c','right');
+    
     y+=50;
     for(let k=0;k<5;k++){
       const s=slots[r*5+k],sk=s&&BY[s.id],cy=y+26;
@@ -401,8 +403,8 @@ $('pngDl').onclick=()=>{makePNG().toBlob(b=>{
 /* リセット（2回タップで確定） */
 let rt=null;
 $('bReset').onclick=()=>{
-  if(!rt){$('bReset').textContent=tr('confirm');rt=setTimeout(()=>{rt=null;$('bReset').textContent=tr('reset')},2500);return}
-  clearTimeout(rt);rt=null;$('bReset').textContent=tr('reset');slots=Array(10).fill(null);render();
+  if(!rt){setLabel($('bReset'),tr('confirm'));rt=setTimeout(()=>{rt=null;setLabel($('bReset'),tr('reset'))},2500);return}
+  clearTimeout(rt);rt=null;setLabel($('bReset'),tr('reset'));slots=Array(10).fill(null);render();
 };
 /* ダーク/ライト切替 */
 const root=document.documentElement;
@@ -411,9 +413,18 @@ let t0=null;try{t0=localStorage.getItem('theme')}catch(_){}
 setTheme(t0||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
 $('bTheme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
 $('ed').textContent=EDITION;
+/* ボタンの文言。\nは「幅が足りないときだけ改行する位置」。各部分は途中で折り返しさせない */
+function setLabel(e,t){
+  if(!t.includes('\n')&&e.id!=='bReset'){e.textContent=t;return}
+  e.textContent='';
+  t.split('\n').forEach((p,i,a)=>{
+    if(i)e.appendChild(/[A-Za-z]$/.test(a[i-1])?document.createTextNode(' '):document.createElement('wbr'));
+    const s=document.createElement('span');s.style.whiteSpace='nowrap';s.textContent=p;e.appendChild(s);
+  });
+}
 function applyLang(){
   document.documentElement.lang=LANG;
-  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+  document.querySelectorAll('[data-i]:not(.row)').forEach(e=>setLabel(e,tr(e.dataset.i)));
   document.querySelectorAll('[data-ip]').forEach(e=>e.placeholder=tr(e.dataset.ip));
   $('bLang').textContent=LANG==='ja'?'English':'日本語';
   setTheme(root.dataset.theme,false);
