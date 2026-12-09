@@ -9,16 +9,16 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
 ## ツール一覧
 
 ### 1. スコアシート
-- **ツールを開く:** [scoresheet_2026.html](./scoresheet/scoresheet_2026.html)
+- **ツールを開く:** [DAMA SHEET](./damasheet/)
 - **概要:** ラウンドごとの得点集計、構成データのJSON保存・読込、結果の画像（PNG）出力ができるスコアシートです。
 - **ソースファイル:**
-  - [HTMLファイル（scoresheet_2026.html）](https://github.com/asobukaitools/tools/blob/main/scoresheet/scoresheet_2026.html)  
+  - [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/index.html)  
     トリックリスト組み込み版。
-  -  [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/scoresheet/scoresheet.html)  
+  -  [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/scoresheet.html)  
     トリックリストを組み込む前の本体データです。日本語↔英語の表示切り替えに対応しています。
-  - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/scoresheet/build.py)  
+  - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/damasheet/build.py)  
     毎年変わるトリックリストをscoresheetに組込むためのスクリプト。使い方はスクリプトの冒頭に書いてあります。
-  - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/scoresheet/skills.csv)  
+  - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/damaesheet/skills.csv)  
     2026年度版
 ### 2. 競技タイマー
 - **ツールを開く:** [カウントダウンタイマー.html](./CountdownTimer/カウントダウンタイマー.html)
