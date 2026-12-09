@@ -89,7 +89,7 @@ body.lock{overflow:hidden}
 </head>
 <body>
 <div class="wrap">
-  <div class="hd"><h1>SCORE SHEET</h1><span class="ed" id="ed"></span><button class="btn sm" id="bLang"></button><button class="btn sm" id="bTheme"></button></div>
+  <div class="hd"><h1>DAMA SHEET</h1><span class="ed" id="ed"></span><button class="btn sm" id="bLang"></button><button class="btn sm" id="bTheme"></button></div>
   <div class="card meta">
     <label class="w">Name<input id="pnm" autocomplete="off"></label>
   </div>
@@ -356,7 +356,7 @@ function makePNG(){
   const c=cv.getContext('2d');c.scale(S,S);c.textBaseline='middle';
   const T=(t,x,y,font,col,al)=>{c.font=font;c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,x,y)};
   c.fillStyle='#fff';c.fillRect(0,0,W,H);
-  T('SCORE SHEET',P,P+12,`700 20px ${F}`,'#667085');
+  T('DAMA SHEET',P,P+12,`700 20px ${F}`,'#667085');
   T(EDITION,W-P,P+12,`500 15px ${F}`,'#667085','right');
   T('Name',P,P+56,`500 15px ${F}`,'#667085');
   T($('pnm').value,P+70,P+54,`600 28px ${F}`,'#14171c');
