@@ -1,6 +1,6 @@
 {
-  "name": "スコアシート",
-  "short_name": "スコアシート",
+  "name": "DAMA SHEET",
+  "short_name": "DAMA SHEET",
   "description": "成功したトリックの合計点を計算するスコアシートアプリ",
   "lang": "ja",
   "start_url": "./",
