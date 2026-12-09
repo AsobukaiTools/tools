@@ -12,10 +12,10 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
 - **ツールを開く:** [DAMA SHEET](./damasheet/)
 - **概要:** ラウンドごとの得点集計、構成データのJSON保存・読込、結果の画像（PNG）出力ができるスコアシートです。
 - **ソースファイル:**
-  - [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/index.html)  
+  - [HTMLファイル（index.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/index.html)  
     トリックリスト組み込み版。
   -  [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/scoresheet.html)  
-    トリックリストを組み込む前の本体データです。日本語↔英語の表示切り替えに対応しています。
+    index.html と同じですが、htmlファイルをダウンロードする用に名前を「scoresheet」にしています。
   - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/damasheet/build.py)  
     毎年変わるトリックリストをscoresheetに組込むためのスクリプト。使い方はスクリプトの冒頭に書いてあります。
   - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/damaesheet/skills.csv)  
