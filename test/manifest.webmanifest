@@ -1,7 +1,7 @@
 {
   "name": "DAMA SHEET",
   "short_name": "DAMA SHEET",
-  "description": "成功したトリックの合計点を計算するスコアシートアプリ",
+  "description": "演技の成否を記録して合計点を計算するスコアシート",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
