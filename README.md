@@ -20,6 +20,7 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
     毎年変わるトリックリストをscoresheetに組込むためのスクリプト。使い方はスクリプトの冒頭に書いてあります。
   - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/damaesheet/skills.csv)  
     2026年度版
+
 ### 2. 競技タイマー
 - **ツールを開く:** [カウントダウンタイマー.html](./CountdownTimer/カウントダウンタイマー.html)
 - **概要:** カウントダウンタイマーです。開始前（タイマーイン）も設定可能です。
