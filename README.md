@@ -14,9 +14,11 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
 - **ソースファイル:**
   - [HTMLファイル（index.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/index.html)  
     トリックリスト組み込み版。
-  -  [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/scoresheet.html)  
-    index.html と同じですが、htmlファイルをダウンロードする用に名前を「scoresheet」にしています。
-  - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/damasheet/build.py)  
+  - [HTMLファイル（scoresheet.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/scoresheet.html)  
+    index.html と同じですが、htmlファイルをダウンロードする人用に名前を「scoresheet」にしています。
+  - [HTMLファイル（scoresheet-o.html）](https://github.com/asobukaitools/tools/blob/main/damasheet/sorce/scoresheet-o.html)  
+    技リストを組み込む前のDAMA SHEETテンプレートファイル。
+  - [技リスト組込みスクリプト（Python）](https://github.com/asobukaitools/tools/blob/main/damasheet/sorce/build.py)  
     毎年変わるトリックリストをscoresheetに組込むためのスクリプト。使い方はスクリプトの冒頭に書いてあります。
   - [技リスト(csv)](https://github.com/asobukaitools/tools/blob/main/damaesheet/skills.csv)  
     2026年度版
