@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>けん玉検定シート</title>
 <meta name="description" content="けん玉検定の各技の成否（5回）を記録して合否を判定するスコアシート">
 <link rel="manifest" href="manifest.webmanifest">
@@ -147,8 +148,10 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 let st={cls:'ベーシック',lv:3,name:'',date:today(),marks:{}};
 try{Object.assign(st,JSON.parse(store.get('kk','{}')))}catch(_){}
 if(!DATA[st.cls]||![1,2,3].includes(st.lv))Object.assign(st,{cls:'ベーシック',lv:3});
-if(!st.marks||typeof st.marks!=='object')st.marks={};
-if(!st.date)st.date=today();
+const validDate=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');if(!m)return false;const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()==+m[1]&&d.getMonth()==+m[2]-1&&d.getDate()==+m[3]};
+st.name=(typeof st.name==='string'?st.name:'').slice(0,100);
+if(!validDate(st.date))st.date=today();
+{const mm={};if(st.marks&&typeof st.marks==='object')for(const c of Object.keys(DATA))for(const l of[1,2,3]){const a=st.marks[c+'-'+l];if(Array.isArray(a))mm[c+'-'+l]=Array.from({length:5},(_,i)=>Array.from({length:5},(_,k)=>{const v=a[i]&&a[i][k];return v==='o'||v==='x'?v:0}))}st.marks=mm}
 const save=()=>store.set('kk',JSON.stringify(st));
 const key=()=>st.cls+'-'+st.lv;
 const rows=()=>st.marks[key()]||(st.marks[key()]=Array.from({length:5},()=>Array(5).fill(0)));
@@ -244,7 +247,7 @@ function makePNG(){
 const pngName=()=>{
   const bad=/[\\/:*?"<>|]/g;
   const nm=(st.name||'').replace(/\s+/g,'').replace(bad,'_')||'名前なし';
-  const dt=(st.date||today()).replace(/-/g,'');
+  const dt=(st.date||'').replace(/\D/g,'')||today().replace(/-/g,'');
   return nm+'_'+dt+'_'+st.cls+st.lv+'級.png';
 };
 $('bPng').onclick=()=>{$('pngImg').src=makePNG().toDataURL('image/png');$('png').hidden=false};
@@ -267,7 +270,7 @@ $('jDl').onclick=()=>{
     document.body.appendChild(a);a.click();a.remove();msg('保存しました。')}
   catch(_){msg('保存できませんでした。')}
 };
-$('jf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{
+$('jf').onchange=e=>{const f=e.target.files[0];if(f&&f.size>1000000){msg('ファイルが大きすぎます。')}else if(f)f.text().then(t=>{
   try{
     const d=JSON.parse(t),mm={};
     if(!d||typeof d.marks!=='object')throw new Error('marks がありません');
@@ -275,7 +278,7 @@ $('jf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{
       const a=d.marks[c+'-'+l];
       if(Array.isArray(a))mm[c+'-'+l]=Array.from({length:5},(_,i)=>Array.from({length:5},(_,k)=>{const v=a[i]&&a[i][k];return v==='o'||v==='x'?v:0}));
     }
-    st.marks=mm;st.name=String(d.name||'');st.date=d.date||today();save();render();msg('読み込みました。');
+    st.marks=mm;st.name=String(d.name||'').slice(0,100);st.date=validDate(d.date)?d.date:today();save();render();msg('読み込みました。');
   }catch(err){msg('読み込めませんでした: '+err.message)}
 });e.target.value=''};
 
