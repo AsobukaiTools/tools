@@ -30,7 +30,7 @@ HTMLファイルをダウンロードし、直接開くとオフラインでも�
   - [HTMLファイル（カウントダウンタイマー.html）](https://github.com/asobukaitools/tools/blob/main/CountdownTimer/カウントダウンタイマー.html)
 
 ### 3. 検定シート
-- **ツールを開く:** [検定シート.html](./kentei/index.html)
+- **ツールを開く:** [検定シート](./kentei/index.html)
 - **概要:** けん玉検定の練習やメモに使えるシートです。
 ※「けん玉検定」は、一般社団法人グローバルけん玉ネットワークの登録商標です
 
