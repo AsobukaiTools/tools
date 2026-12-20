@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>けん玉検定シート</title>
+<meta name="description" content="けん玉検定の各技の成否（5回）を記録して合否を判定するスコアシート">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="けん玉検定シート">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1216" media="(prefers-color-scheme: dark)">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef0f3;--card:#fff;--ink:#14171c;--mute:#667085;--line:#dfe3e8;--acc:#1c4fd8;--ok:#117a45;--okbg:#ddf3e7;--ng:#b8312f;--ngbg:#fae4e3;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1216;--card:#181c22;--ink:#eef1f5;--mute:#98a2b3;--line:#2a303a;--acc:#7da2ff;--ok:#56d193;--okbg:#14301f;--ng:#ff8b88;--ngbg:#3a1a1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1216;--card:#181c22;--ink:#eef1f5;--mute:#98a2b3;--line:#2a303a;--acc:#7da2ff;--ok:#56d193;--okbg:#14301f;--ng:#ff8b88;--ngbg:#3a1a1a;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:560px;margin:0 auto;padding:12px 12px 96px}
+h1{font-size:15px;letter-spacing:.08em;margin:4px 2px 10px;color:var(--ink);font-weight:700}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hd h1{margin:4px 2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.meta{display:grid;grid-template-columns:1.4fr 1fr;gap:8px;padding:10px}
+.meta label{display:flex;flex-direction:column;font-size:11px;color:var(--mute);gap:2px}
+input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;width:100%;min-width:0}
+input:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+.cls{display:flex;gap:6px;overflow-x:auto;padding:12px 0 8px;touch-action:pan-x}
+.chip{flex:none;display:flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;border:1px solid rgba(128,128,128,.5)}
+.lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.lv{padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.lv.on{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.tot{display:grid;grid-template-columns:1fr 1.4fr;margin:0 0 10px;overflow:hidden}
+.tot div{padding:8px 12px;font-size:11px;color:var(--mute)}
+.tot b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tot b small{font-size:14px;color:var(--mute);font-weight:400}
+.tot .vd{background:var(--bg);color:var(--mute)}
+.tot .vd.p{background:var(--okbg);color:var(--ok)}.tot .vd.p b{color:var(--ok)}
+.tot .vd.f{background:var(--ngbg);color:var(--ng)}.tot .vd.f b{color:var(--ng)}
+.tr{padding:10px 12px;margin-bottom:8px}
+.th{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.no{color:var(--mute);font-size:13px;width:14px;text-align:center;flex:none}
+.nm{flex:1;min-width:0;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.st{flex:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.st.p{background:var(--okbg);color:var(--ok)}.st.f{background:var(--ngbg);color:var(--ng)}
+.bxs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.bx{height:46px;padding:0;border-radius:8px;border:1.5px dashed var(--line);background:none;font-size:22px;font-weight:700;color:var(--mute)}
+.bx.o{background:var(--okbg);border:1.5px solid var(--ok);color:var(--ok)}
+.bx.x{background:var(--ngbg);border:1.5px solid var(--ng);color:var(--ng)}
+.hint{font-size:12px;color:var(--mute);margin:10px 4px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center}
+.btn{padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;white-space:normal;line-height:1.3;text-align:center}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.sm{padding:5px 10px;font-size:12px}
+.btn.big{flex:1 1 auto;max-width:280px;font-size:16px;padding:12px 18px}
+@media (max-width:430px){.bar{gap:6px;padding-left:8px;padding-right:8px}.bar .btn{padding:8px;font-size:13px}.bar .btn.big{padding:10px;font-size:14px}}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.ov[hidden]{display:none}
+.sheet{background:var(--card);width:100%;max-width:560px;max-height:90%;border-radius:16px 16px 0 0;display:flex;flex-direction:column;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+.sheet h2{margin:0 0 8px;font-size:15px}
+.pl{overflow-y:auto;flex:1;overscroll-behavior:contain}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.msg{font-size:12px;color:var(--mute);min-height:18px;margin-top:6px}
+body.lock{overflow:hidden}
+@media (min-width:900px){.wrap{max-width:720px}}
+.pwa{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;right:8px;z-index:5;max-width:544px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pwa[hidden]{display:none}
+.pwa-ic{width:42px;height:42px;border-radius:10px;flex:none}
+.pwa-tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.pwa-tx b{font-size:14px}
+.pwa-tx span{font-size:11px;color:var(--mute)}
+.pwa-x{background:none;border:0;font-size:18px;line-height:1;color:var(--mute);padding:4px;flex:none}
+.pwa-ios{flex:1 1 100%;font-size:12px;color:var(--mute);background:var(--bg);border-radius:8px;padding:8px 10px;line-height:1.5}
+.pwa-ios[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd"><h1>けん玉検定シート</h1><button class="btn sm" id="bTheme"></button></div>
+  <div class="card meta">
+    <label>お名前<input id="pnm" autocomplete="off"></label>
+    <label>日付<input id="pdt" type="date"></label>
+  </div>
+  <div class="cls" id="cls"></div>
+  <div class="lvs" id="lvs"></div>
+  <div class="card tot">
+    <div>成功した技<b><span id="cnt">0</span><small> / 5</small></b></div>
+    <div class="vd" id="vd">判定<b id="vt">挑戦中</b></div>
+  </div>
+  <div id="list"></div>
+  <p class="hint">枠をタップで 空→○→✕→空。5回のうち1回でも○があればその技は成功、5回とも✕なら失敗。全5技が成功で合格です。技は1から順番に、成功後も続けて入力できます。</p>
+</div>
+
+<div class="bar">
+  <button class="btn p big" id="bPng">画像として保存</button>
+  <button class="btn" id="bJson">JSON 保存・読込</button>
+  <button class="btn" id="bReset">リセット</button>
+</div>
+
+<div class="pwa" id="pwaBar" hidden>
+  <img class="pwa-ic" src="icons/icon-192.png" alt="">
+  <div class="pwa-tx"><b>アプリとして使えます</b><span>ホーム画面に追加すると、オフラインでも開けます</span></div>
+  <button class="btn p sm" id="bIns">追加する</button>
+  <button class="pwa-x" id="bInsX" aria-label="閉じる">×</button>
+  <div class="pwa-ios" id="pwaIos" hidden>Safariの「共有」→「ホーム画面に追加」で追加できます</div>
+</div>
+
+<div class="ov" id="jd" hidden><div class="sheet">
+  <h2>記録の保存・読込（JSON）</h2>
+  <p class="hint" style="margin:0 0 4px">全クラス・全級の記録をまとめて保存・読込できます。</p>
+  <div class="acts">
+    <button class="btn p" id="jDl">ファイルに保存</button>
+    <label class="btn" style="cursor:pointer">ファイルを選択<input type="file" id="jf" accept=".json,application/json" hidden></label>
+    <button class="btn" id="jX">閉じる</button>
+  </div>
+  <div class="msg" id="jm"></div>
+</div></div>
+
+<div class="ov" id="png" hidden><div class="sheet">
+  <h2>画像として保存</h2>
+  <div class="pl"><img id="pngImg" alt="けん玉検定シート" style="width:100%;display:block;border:1px solid var(--line)"></div>
+  <div class="acts"><button class="btn p" id="pngDl">画像を保存</button><button class="btn" id="pngX">閉じる</button></div>
+  <div class="msg" id="pngM">保存できない場合は、画像を長押しして保存してください。</div>
+</div></div>
+
+<script>
+const DATA={
+"メダルチャレンジ":{c:"#e60012",l:{3:["手のせ大皿","けん玉つみき とめけん","手のせ大皿 スクワット","手のせ大皿 ウォーク 5歩","大皿 おとし玉"],2:["どじょうすくい","けん玉つみき 灯台","中皿おとし玉","つるし～両手キャッチ","手のせ大皿ホップ"],1:["たこやき","手のせろうそく スクワット","手のせ大皿 けんけんぱ 2回","つるし～片手キャッチ","手のせ大皿ホップ 3回"]}},
+"ベーシック":{c:"#41b4e0",l:{3:["大皿","小皿","中皿","もしかめ 5回","とめけん（まわしけん可）"],2:["野球","手のせ大皿～けん","小皿～大皿","もしかめ 10回","飛行機"],1:["フライパン～けん","小皿～大皿～中皿","空中ブランコ","もしかめ 20回","日本一周"]}},
+"アドバンス":{c:"#7f7f7f",l:{3:["もしかめ10回以上～けん","ふりけん","世界一周","すくいけん","灯台～さかおとし"],2:["うぐいす～けん","ヨーロッパ一周","地球まわし","ダウンスパイク","はねけん"],1:["1回転灯台～けん","大皿～けんフリップ大皿～けん","1回転飛行機","灯台とんぼ返り～さかおとし","レジェンド"]}},
+"エキスパート":{c:"#a58b5a",l:{3:["風車けん","ジャグル大皿～けん","月面着陸～1回転さかおとし","ターンテーブル～けん","USA一周"],2:["2回転飛行機","たけうま～1回転さかおとし","宇宙遊泳","けんフリップ灯台～さかおとし","ワールウィンド"],1:["中皿極意～回転けん","らせん飛行機","宇宙遊泳 スワップけん","1回転月面～さかおとし","ジャグルとめけん"]}},
+"マスター":{c:"#231815",l:{3:["スイーツスペシャル","飛行機～1.5回転スワップけん","けんフリップ ダウンスパイク","2回転灯台～すくいけん ファストハンド","ダブルワールウィンド"],2:["デンマーク一周","2回転飛行機～2回転はねけん","タップジャグルけん","ふち一周～回転けん","稲妻おとし スワップけん"],1:["円月はやてけん","たけうまとんぼ返り～1回転さかおとし","うぐいす～ジャグルうぐいす～回転けん","うら月面～1回転クッションうら月面～さかおとし","マテオチャンス"]}}
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let st={cls:'ベーシック',lv:3,name:'',date:today(),marks:{}};
+try{Object.assign(st,JSON.parse(store.get('kk','{}')))}catch(_){}
+if(!DATA[st.cls]||![1,2,3].includes(st.lv))Object.assign(st,{cls:'ベーシック',lv:3});
+if(!st.marks||typeof st.marks!=='object')st.marks={};
+if(!st.date)st.date=today();
+const save=()=>store.set('kk',JSON.stringify(st));
+const key=()=>st.cls+'-'+st.lv;
+const rows=()=>st.marks[key()]||(st.marks[key()]=Array.from({length:5},()=>Array(5).fill(0)));
+const tricks=()=>DATA[st.cls].l[st.lv];
+const mk={o:'○',x:'✕'};
+function judge(){
+  const r=rows().map(a=>a.includes('o')?'p':a.every(v=>v==='x')?'f':'');
+  const p=r.filter(v=>v==='p').length,f=r.includes('f');
+  return{r,p,v:p===5?'p':f?'f':''};
+}
+const SL={p:'成功',f:'失敗','':'挑戦中'},VL={p:'合格',f:'不合格','':'挑戦中'};
+function render(){
+  $('cls').innerHTML=Object.keys(DATA).map(k=>`<button class="chip${k===st.cls?' on':''}" data-c="${k}"><i style="background:${DATA[k].c}"></i>${k}</button>`).join('');
+  $('lvs').innerHTML=[3,2,1].map(n=>`<button class="lv${n===st.lv?' on':''}" data-l="${n}">${n}級</button>`).join('');
+  const j=judge(),m=rows();
+  $('list').innerHTML=tricks().map((t,i)=>`<div class="card tr"><div class="th"><span class="no">${i+1}</span><span class="nm">${t}</span><span class="st ${j.r[i]}">${SL[j.r[i]]}</span></div><div class="bxs">${m[i].map((v,k)=>`<button class="bx ${v||''}" data-i="${i}" data-k="${k}" aria-label="${t} ${k+1}回目">${v?mk[v]:k+1}</button>`).join('')}</div></div>`).join('');
+  $('cnt').textContent=j.p;$('vt').textContent=VL[j.v];$('vd').className='vd '+j.v;
+  $('pnm').value=st.name;$('pdt').value=st.date;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){st.cls=b.dataset.c;st.lv=3}
+  else if(b.dataset.l)st.lv=+b.dataset.l;
+  else if(b.dataset.i){const r=rows()[+b.dataset.i],k=+b.dataset.k;r[k]=!r[k]?'o':r[k]==='o'?'x':0}
+  else return;
+  save();render();
+});
+$('pnm').oninput=e=>{st.name=e.target.value;save()};
+$('pdt').oninput=e=>{st.date=e.target.value;save()};
+
+/* リセット（今のレベルのみ。2回タップで確定） */
+let rt=null;
+$('bReset').onclick=()=>{
+  if(!rt){$('bReset').textContent='もう一度タップで確定';rt=setTimeout(()=>{rt=null;$('bReset').textContent='リセット'},2500);return}
+  clearTimeout(rt);rt=null;$('bReset').textContent='リセット';
+  delete st.marks[key()];save();render();
+};
+
+/* ダーク/ライト切替 */
+const root=document.documentElement;
+function setTheme(t,sv){root.dataset.theme=t;$('bTheme').textContent=t==='dark'?'ライト':'ダーク';if(sv)store.set('theme',t)}
+setTheme(store.get('theme',null)||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'),false);
+$('bTheme').onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark',true);
+
+/* 画像出力（今のレベルのみ。固定レイアウトをcanvasで描画） */
+const fmtDate=s=>{const m=/^(\d+)-(\d+)-(\d+)$/.exec(s||'');return m?`${m[1]}年${+m[2]}月${+m[3]}日`:''};
+function makePNG(){
+  const W=900,P=40,RH=104,S=2,F='"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
+  const H=P+120+5*RH+20+76+P;
+  const cv=document.createElement('canvas');cv.width=W*S;cv.height=H*S;
+  const c=cv.getContext('2d');c.scale(S,S);c.textBaseline='middle';
+  const T=(t,x,y,f,col,al)=>{c.font=f;c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,x,y)};
+  const j=judge(),m=rows(),d=DATA[st.cls];
+  c.fillStyle='#fff';c.fillRect(0,0,W,H);
+  T('けん玉検定シート',P,P+14,`700 26px ${F}`,'#14171c');
+  c.fillStyle=d.c;c.fillRect(W-P-230,P,230,30);
+  T(st.cls+'　'+st.lv+'級',W-P-115,P+15,`700 17px ${F}`,'#fff','center');
+  T('お名前',P,P+66,`500 15px ${F}`,'#667085');
+  T(st.name,P+70,P+64,`600 26px ${F}`,'#14171c');
+  c.fillStyle='#14171c';c.fillRect(P+60,P+84,W-2*P-290,2);
+  T('日付',W-P-230,P+66,`500 15px ${F}`,'#667085');
+  T(fmtDate(st.date),W-P-190,P+64,`600 22px ${F}`,'#14171c');
+  c.fillRect(W-P-190,P+84,190,2);
+  let y=P+110;
+  tricks().forEach((t,i)=>{
+    c.strokeStyle='#dfe3e8';c.lineWidth=1;c.strokeRect(P+.5,y+.5,W-2*P-1,RH-8);
+    T(String(i+1),P+24,y+24,`500 17px ${F}`,'#667085','center');
+    let fs=20;for(;fs>12;fs--){c.font=`600 ${fs}px ${F}`;if(c.measureText(t).width<=W-2*P-190)break}
+    T(t,P+48,y+24,`600 ${fs}px ${F}`,'#14171c');
+    const sc=j.r[i]==='p'?'#117a45':j.r[i]==='f'?'#b8312f':'#98a2b3';
+    T(SL[j.r[i]],W-P-20,y+24,`700 18px ${F}`,sc,'right');
+    const bw=(W-2*P-28-4*10)/5;
+    m[i].forEach((v,k)=>{
+      const bx=P+14+k*(bw+10),by=y+46,col=v==='o'?'#117a45':v==='x'?'#b8312f':'#98a2b3';
+      c.fillStyle=v==='o'?'#ddf3e7':v==='x'?'#fae4e3':'#fff';c.fillRect(bx,by,bw,42);
+      c.strokeStyle=v?col:'#dfe3e8';c.lineWidth=1.5;c.strokeRect(bx+.75,by+.75,bw-1.5,40.5);
+      T(v?mk[v]:String(k+1),bx+bw/2,by+22,`700 ${v?26:16}px ${F}`,col,'center');
+    });
+    y+=RH;
+  });
+  y+=12;
+  c.fillStyle='#14171c';c.fillRect(P,y,W-2*P,76);
+  T('判定',P+24,y+38,`700 20px ${F}`,'#fff');
+  T(`成功した技 ${j.p} / 5`,W-P-190,y+38,`400 17px ${F}`,'#cbd2dc','right');
+  T(VL[j.v],W-P-24,y+38,`700 38px ${F}`,j.v==='p'?'#56d193':j.v==='f'?'#ff8b88':'#fff','right');
+  return cv;
+}
+const pngName=()=>((st.name.trim()||'kendama')+'_'+st.cls+st.lv+'級').replace(/[\\/:*?"<>|]/g,'_')+'.png';
+$('bPng').onclick=()=>{$('pngImg').src=makePNG().toDataURL('image/png');$('png').hidden=false};
+$('pngX').onclick=()=>$('png').hidden=true;
+$('png').addEventListener('click',e=>{if(e.target===$('png'))$('png').hidden=true});
+$('pngDl').onclick=()=>makePNG().toBlob(b=>{
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=pngName();document.body.appendChild(a);a.click();a.remove();$('pngM').textContent='保存しました。'}
+  catch(_){$('pngM').textContent='保存できませんでした。画像を長押しして保存してください。'}
+});
+
+/* JSON 保存・読込（全レベル） */
+const msg=t=>$('jm').textContent=t;
+$('bJson').onclick=()=>{msg('');$('jd').hidden=false};
+$('jX').onclick=()=>$('jd').hidden=true;
+$('jd').addEventListener('click',e=>{if(e.target===$('jd'))$('jd').hidden=true});
+$('jDl').onclick=()=>{
+  try{const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify({version:1,name:st.name,date:st.date,marks:st.marks},null,2)],{type:'application/json'}));
+    a.download=((st.name.trim()||'kendama')+'_'+st.date).replace(/[\\/:*?"<>|]/g,'_')+'.json';
+    document.body.appendChild(a);a.click();a.remove();msg('保存しました。')}
+  catch(_){msg('保存できませんでした。')}
+};
+$('jf').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(t=>{
+  try{
+    const d=JSON.parse(t),mm={};
+    if(!d||typeof d.marks!=='object')throw new Error('marks がありません');
+    for(const c of Object.keys(DATA))for(const l of [1,2,3]){
+      const a=d.marks[c+'-'+l];
+      if(Array.isArray(a))mm[c+'-'+l]=Array.from({length:5},(_,i)=>Array.from({length:5},(_,k)=>{const v=a[i]&&a[i][k];return v==='o'||v==='x'?v:0}));
+    }
+    st.marks=mm;st.name=String(d.name||'');st.date=d.date||today();save();render();msg('読み込みました。');
+  }catch(err){msg('読み込めませんでした: '+err.message)}
+});e.target.value=''};
+
+/* ダイアログ表示中は背景をスクロールさせない */
+const mo=new MutationObserver(()=>document.body.classList.toggle('lock',[...document.querySelectorAll('.ov')].some(o=>!o.hidden)));
+document.querySelectorAll('.ov').forEach(o=>mo.observe(o,{attributes:true,attributeFilter:['hidden']}));
+render();
+
+/* PWA: HTTPS（または localhost）で開いたときだけ、オフライン用の sw.js を登録する */
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+  addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}});
+}
+/* インストール案内バナー: 端末（ブラウザ）ごとに最大3回まで。案内を出した起動を1回と数える（×で閉じても1回）。
+   インストール済み・アプリとして起動中は出さない。回数のやり直し: Local Storage の pwaInsCount を削除 */
+const INS_MAX=3;
+let bipEvent=null,insShown=false;
+const pwaBar=$('pwaBar');
+const insStandalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const insIsIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function showInsBar(){
+  if(insShown||insStandalone||store.get('pwaInstalled')==='1')return;
+  const n=+store.get('pwaInsCount','0')||0;
+  if(n>=INS_MAX)return;
+  store.set('pwaInsCount',String(n+1));insShown=true;pwaBar.hidden=false;
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bipEvent=e;showInsBar()});
+addEventListener('appinstalled',()=>{pwaBar.hidden=true;store.set('pwaInstalled','1')});
+$('bInsX').onclick=()=>{pwaBar.hidden=true};
+$('bIns').onclick=async()=>{
+  if(bipEvent){bipEvent.prompt();try{await bipEvent.userChoice}catch(_){}bipEvent=null;pwaBar.hidden=true}
+  else if(insIsIOS){$('pwaIos').hidden=false}
+};
+if(insIsIOS)showInsBar();
+</script>
+</body>
+</html>
