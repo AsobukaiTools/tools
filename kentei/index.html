@@ -140,7 +140,9 @@ const DATA={
 "マスター":{c:"#231815",l:{3:["スイーツスペシャル","飛行機～1.5回転スワップけん","けんフリップ ダウンスパイク","2回転灯台～すくいけん ファストハンド","ダブルワールウィンド"],2:["デンマーク一周","2回転飛行機～2回転はねけん","タップジャグルけん","ふち一周～回転けん","稲妻おとし スワップけん"],1:["円月はやてけん","たけうまとんぼ返り～1回転さかおとし","うぐいす～ジャグルうぐいす～回転けん","うら月面～1回転クッションうら月面～さかおとし","マテオチャンス"]}}
 };
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(_){}}};
+/* 同一ドメインの他アプリ（DAMA SHEET等）と保存キーが衝突しないよう、すべてに接頭辞を付ける */
+const NS='kendamaKentei:';
+const store={get(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:v}catch(_){return d}},set(k,v){try{localStorage.setItem(NS+k,v)}catch(_){}}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let st={cls:'ベーシック',lv:3,name:'',date:today(),marks:{}};
 try{Object.assign(st,JSON.parse(store.get('kk','{}')))}catch(_){}
@@ -277,7 +279,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(_){}});
 }
 /* インストール案内バナー: 端末（ブラウザ）ごとに最大3回まで。案内を出した起動を1回と数える（×で閉じても1回）。
-   インストール済み・アプリとして起動中は出さない。回数のやり直し: Local Storage の pwaInsCount を削除 */
+   インストール済み・アプリとして起動中は出さない。回数のやり直し: Local Storage の kendamaKentei:pwaInsCount を削除 */
 const INS_MAX=3;
 let bipEvent=null,insShown=false;
 const pwaBar=$('pwaBar');

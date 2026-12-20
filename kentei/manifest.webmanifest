@@ -1,4 +1,5 @@
 {
+  "id": "kendama-kentei-sheet",
   "name": "けん玉検定シート",
   "short_name": "けん玉検定",
   "description": "けん玉検定の各技の成否（5回）を記録して合否を判定するスコアシート",
