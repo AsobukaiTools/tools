@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lvs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .lv{padding:9px 0;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600}
 .lv.on{border-color:var(--acc);color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
-.tot{display:grid;grid-template-columns:1fr 1.4fr;margin:0 0 10px;overflow:hidden}
+.tot{display:grid;grid-template-columns:1fr;margin:0 0 10px;overflow:hidden}
 .tot div{padding:8px 12px;font-size:11px;color:var(--mute)}
 .tot b{display:block;font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--ink)}
 .tot b small{font-size:14px;color:var(--mute);font-weight:400}
@@ -49,7 +49,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .th{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .no{color:var(--mute);font-size:13px;width:14px;text-align:center;flex:none}
 .nm{flex:1;min-width:0;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.st{flex:none;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.st{flex:none;box-sizing:border-box;min-width:56px;height:24px;line-height:24px;text-align:center;font-size:12px;font-weight:600;padding:0 9px;border-radius:99px;background:var(--bg);color:var(--mute)}
+.st:empty{visibility:hidden}
 .st.p{background:var(--okbg);color:var(--ok)}.st.f{background:var(--ngbg);color:var(--ng)}
 .bxs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .bx{height:46px;padding:0;border-radius:8px;border:1.5px dashed var(--line);background:none;font-size:22px;font-weight:700;color:var(--mute)}
@@ -92,8 +93,7 @@ body.lock{overflow:hidden}
   <div class="cls" id="cls"></div>
   <div class="lvs" id="lvs"></div>
   <div class="card tot">
-    <div>成功した技<b><span id="cnt">0</span><small> / 5</small></b></div>
-    <div class="vd" id="vd">判定<b id="vt">挑戦中</b></div>
+    <div class="vd" id="vd">判定<b id="vt">―</b></div>
   </div>
   <div id="list"></div>
   <p class="hint">枠をタップで 空→○→✕→空。5回のうち1回でも○があればその技は成功、5回とも✕なら失敗。全5技が成功で合格です。技は1から順番に、成功後も続けて入力できます。</p>
@@ -159,13 +159,13 @@ function judge(){
   const p=r.filter(v=>v==='p').length,f=r.includes('f');
   return{r,p,v:p===5?'p':f?'f':''};
 }
-const SL={p:'成功',f:'失敗','':'挑戦中'},VL={p:'合格',f:'不合格','':'挑戦中'};
+const SL={p:'成功',f:'失敗','':''},VL={p:'合格',f:'不合格','':'―'};
 function render(){
   $('cls').innerHTML=Object.keys(DATA).map(k=>`<button class="chip${k===st.cls?' on':''}" data-c="${k}"><i style="background:${DATA[k].c}"></i>${k}</button>`).join('');
   $('lvs').innerHTML=[3,2,1].map(n=>`<button class="lv${n===st.lv?' on':''}" data-l="${n}">${n}級</button>`).join('');
   const j=judge(),m=rows();
   $('list').innerHTML=tricks().map((t,i)=>`<div class="card tr"><div class="th"><span class="no">${i+1}</span><span class="nm">${t}</span><span class="st ${j.r[i]}">${SL[j.r[i]]}</span></div><div class="bxs">${m[i].map((v,k)=>`<button class="bx ${v||''}" data-i="${i}" data-k="${k}" aria-label="${t} ${k+1}回目">${v?mk[v]:k+1}</button>`).join('')}</div></div>`).join('');
-  $('cnt').textContent=j.p;$('vt').textContent=VL[j.v];$('vd').className='vd '+j.v;
+  $('vt').textContent=VL[j.v];$('vd').className='vd '+j.v;
   $('pnm').value=st.name;$('pdt').value=st.date;
 }
 document.addEventListener('click',e=>{
@@ -204,22 +204,28 @@ function makePNG(){
   const j=judge(),m=rows(),d=DATA[st.cls];
   c.fillStyle='#fff';c.fillRect(0,0,W,H);
   T('けん玉検定シート',P,P+14,`700 26px ${F}`,'#14171c');
-  c.fillStyle=d.c;c.fillRect(W-P-230,P,230,30);
-  T(st.cls+'　'+st.lv+'級',W-P-115,P+15,`700 17px ${F}`,'#fff','center');
-  T('お名前',P,P+66,`500 15px ${F}`,'#667085');
-  T(st.name,P+70,P+64,`600 26px ${F}`,'#14171c');
-  c.fillStyle='#14171c';c.fillRect(P+60,P+84,W-2*P-290,2);
-  T('日付',W-P-230,P+66,`500 15px ${F}`,'#667085');
-  T(fmtDate(st.date),W-P-190,P+64,`600 22px ${F}`,'#14171c');
-  c.fillRect(W-P-190,P+84,190,2);
-  let y=P+110;
+  c.fillStyle=d.c;c.fillRect(W-P-250,P-8,250,52);
+  const g=12,f1=`700 20px ${F}`,f2=`700 38px ${F}`;
+  const mw=(t,f)=>{c.font=f;return c.measureText(t).width};
+  const w1=mw(st.cls,f1),w2=mw(String(st.lv),f2),w3=mw('級',f1);
+  let bx0=W-P-125-(w1+w2+w3+2*g)/2;
+  T(st.cls,bx0,P+18,f1,'#fff');
+  T(String(st.lv),bx0+w1+g,P+18,f2,'#fff');
+  T('級',bx0+w1+g+w2+g,P+18,f1,'#fff');
+  T('お名前',P,P+76,`500 15px ${F}`,'#667085');
+  T(st.name,P+70,P+74,`600 26px ${F}`,'#14171c');
+  c.fillStyle='#14171c';c.fillRect(P+60,P+94,W-2*P-290,2);
+  T('日付',W-P-230,P+76,`500 15px ${F}`,'#667085');
+  T(fmtDate(st.date),W-P-190,P+74,`600 22px ${F}`,'#14171c');
+  c.fillRect(W-P-190,P+94,190,2);
+  let y=P+120;
   tricks().forEach((t,i)=>{
     c.strokeStyle='#dfe3e8';c.lineWidth=1;c.strokeRect(P+.5,y+.5,W-2*P-1,RH-8);
     T(String(i+1),P+24,y+24,`500 17px ${F}`,'#667085','center');
     let fs=20;for(;fs>12;fs--){c.font=`600 ${fs}px ${F}`;if(c.measureText(t).width<=W-2*P-190)break}
     T(t,P+48,y+24,`600 ${fs}px ${F}`,'#14171c');
     const sc=j.r[i]==='p'?'#117a45':j.r[i]==='f'?'#b8312f':'#98a2b3';
-    T(SL[j.r[i]],W-P-20,y+24,`700 18px ${F}`,sc,'right');
+    if(SL[j.r[i]])T(SL[j.r[i]],W-P-20,y+24,`700 18px ${F}`,sc,'right');
     const bw=(W-2*P-28-4*10)/5;
     m[i].forEach((v,k)=>{
       const bx=P+14+k*(bw+10),by=y+46,col=v==='o'?'#117a45':v==='x'?'#b8312f':'#98a2b3';
@@ -232,11 +238,15 @@ function makePNG(){
   y+=12;
   c.fillStyle='#14171c';c.fillRect(P,y,W-2*P,76);
   T('判定',P+24,y+38,`700 20px ${F}`,'#fff');
-  T(`成功した技 ${j.p} / 5`,W-P-190,y+38,`400 17px ${F}`,'#cbd2dc','right');
-  T(VL[j.v],W-P-24,y+38,`700 38px ${F}`,j.v==='p'?'#56d193':j.v==='f'?'#ff8b88':'#fff','right');
+  if(j.v)T(VL[j.v],W-P-24,y+38,`700 38px ${F}`,j.v==='p'?'#56d193':'#ff8b88','right');
   return cv;
 }
-const pngName=()=>((st.name.trim()||'kendama')+'_'+st.cls+st.lv+'級').replace(/[\\/:*?"<>|]/g,'_')+'.png';
+const pngName=()=>{
+  const bad=/[\\/:*?"<>|]/g;
+  const nm=(st.name||'').replace(/\s+/g,'').replace(bad,'_')||'名前なし';
+  const dt=(st.date||today()).replace(/-/g,'');
+  return nm+'_'+dt+'_'+st.cls+st.lv+'級.png';
+};
 $('bPng').onclick=()=>{$('pngImg').src=makePNG().toDataURL('image/png');$('png').hidden=false};
 $('pngX').onclick=()=>$('png').hidden=true;
 $('png').addEventListener('click',e=>{if(e.target===$('png'))$('png').hidden=true});
