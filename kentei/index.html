@@ -63,6 +63,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .btn.sm{padding:5px 10px;font-size:12px}
 .btn.big{flex:1 1 auto;max-width:280px;font-size:16px;padding:12px 18px}
+.bar .btn{word-break:keep-all}
 @media (max-width:430px){.bar{gap:6px;padding-left:8px;padding-right:8px}.bar .btn{padding:8px;font-size:13px}.bar .btn.big{padding:10px;font-size:14px}}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
 .ov[hidden]{display:none}
@@ -101,8 +102,8 @@ body.lock{overflow:hidden}
 </div>
 
 <div class="bar">
-  <button class="btn p big" id="bPng">画像として保存</button>
-  <button class="btn" id="bJson">JSON 保存・読込</button>
+  <button class="btn p big" id="bPng">画像として<wbr>保存</button>
+  <button class="btn" id="bJson">JSON<wbr>保存・読込</button>
   <button class="btn" id="bReset">リセット</button>
 </div>
 
@@ -182,12 +183,12 @@ document.addEventListener('click',e=>{
 $('pnm').oninput=e=>{st.name=e.target.value;save()};
 $('pdt').oninput=e=>{st.date=e.target.value;save()};
 
-/* リセット（今のレベルのみ。2回タップで確定） */
+/* リセット（名前以外すべて初期状態へ。2回タップで確定） */
 let rt=null;
 $('bReset').onclick=()=>{
-  if(!rt){$('bReset').textContent='もう一度タップで確定';rt=setTimeout(()=>{rt=null;$('bReset').textContent='リセット'},2500);return}
+  if(!rt){$('bReset').innerHTML='もう一度<wbr>タップで確定';rt=setTimeout(()=>{rt=null;$('bReset').textContent='リセット'},2500);return}
   clearTimeout(rt);rt=null;$('bReset').textContent='リセット';
-  delete st.marks[key()];save();render();
+  st={cls:'ベーシック',lv:3,name:st.name,date:today(),marks:{}};save();render();
 };
 
 /* ダーク/ライト切替 */
