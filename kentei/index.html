@@ -183,12 +183,12 @@ document.addEventListener('click',e=>{
 $('pnm').oninput=e=>{st.name=e.target.value;save()};
 $('pdt').oninput=e=>{st.date=e.target.value;save()};
 
-/* リセット（名前以外すべて初期状態へ。2回タップで確定） */
+/* リセット（名前・クラス・級以外を初期状態へ。2回タップで確定） */
 let rt=null;
 $('bReset').onclick=()=>{
   if(!rt){$('bReset').innerHTML='もう一度<wbr>タップで確定';rt=setTimeout(()=>{rt=null;$('bReset').textContent='リセット'},2500);return}
   clearTimeout(rt);rt=null;$('bReset').textContent='リセット';
-  st={cls:'ベーシック',lv:3,name:st.name,date:today(),marks:{}};save();render();
+  st={cls:st.cls,lv:st.lv,name:st.name,date:today(),marks:{}};save();render();
 };
 
 /* ダーク/ライト切替 */
