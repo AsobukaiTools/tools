@@ -186,7 +186,7 @@ const mk={o:'○',x:'✕'};
 const tstate=(o,bl,n)=>o>=n?'p':(o+bl<n?'f':'');
 function spec(){
   const lv=st.lv;let items,m=null;
-  if(st.mode==='c'){items=[];for(let i=FIRST[lv];i<10;i++)items.push({no:i+1,name:NAMES[i],need:3});m={need:50,tries:2,req:true}}
+  if(st.mode==='c'){items=[];for(let i=FIRST[lv];i<10;i++){let need=0;for(let L=lv;L>=1;L--)for(const[t,n]of REQ[L])if(t===i)need=Math.max(need,n);items.push({no:i+1,name:NAMES[i],need})}m={need:50,tries:2,req:true}}
   else if(lv===0){items=JUN.map((t,i)=>({no:i+1,name:t[0],need:t[1]}));m={need:100,tries:1,req:true}}
   else{items=REQ[lv].map(([t,n],i)=>({no:i+1,name:NAMES[t],need:n}));m=lv===1?{need:50,tries:2,req:true}:REF[lv]?{need:REF[lv],tries:1,req:false}:null}
   return{items,m};
@@ -222,7 +222,7 @@ function evaluate(){
   return out;
 }
 const SL={p:'成功',f:'失敗','':''},VL={p:'合格',f:'不合格','':'―'};
-function pillText(it){return st.mode==='s'?SL[it.s]:((it.o>0||it.bl<10)?Math.min(it.o,3)+'/3':'')}
+function pillText(it){return st.mode==='s'?SL[it.s]:((it.o>0||it.bl<10)?Math.min(it.o,it.need)+'/'+it.need:'')}
 function renderTop(){
   $('seg').innerHTML=[['s','一つずつ'],['c','連続']].map(([k,n])=>`<button class="sg${st.mode===k?' on':''}" data-mo="${k}">${n}</button>`).join('');
   $('cls').innerHTML=(st.mode==='c'?LV_C:LV_S).map(l=>`<button class="chip${l===st.lv?' on':''}" data-l="${l}">${lvName(l)}</button>`).join('');
@@ -231,7 +231,7 @@ function renderTop(){
 }
 function renderList(){
   const ev=evaluate(),c=st.mode==='c';
-  let h=ev.items.map((it,i)=>`<div class="card tr"><div class="th"><span class="no">${it.no}</span><span class="nm">${it.name}</span><span class="rq">${c?'最大3回':'規定'+it.need+'回'}</span><span class="st" data-st="${i}"></span></div><div class="bxs">${it.m.map((v,k)=>`<button class="bx ${v||''}${!v&&c&&it.o>=3?' d':''}" data-i="${i}" data-k="${k}" aria-label="${it.name} ${k+1}回目">${v?mk[v]:k+1}</button>`).join('')}</div></div>`).join('');
+  let h=ev.items.map((it,i)=>`<div class="card tr"><div class="th"><span class="no">${it.no}</span><span class="nm">${it.name}</span><span class="rq">${c?'最大'+it.need+'回':'規定'+it.need+'回'}</span><span class="st" data-st="${i}"></span></div><div class="bxs">${it.m.map((v,k)=>`<button class="bx ${v||''}${!v&&c&&it.o>=it.need?' d':''}" data-i="${i}" data-k="${k}" aria-label="${it.name} ${k+1}回目">${v?mk[v]:k+1}</button>`).join('')}</div></div>`).join('');
   if(ev.m){
     const m=ev.m,nm=m.req?'もしかめ':'もしかめ（参考）';
     h+=`<div class="card tr"><div class="th"><span class="no"></span><span class="nm">${nm}</span><span class="rq">規定${m.need}回</span><span class="st" id="mst"></span></div><div class="mkr">`+
@@ -241,7 +241,7 @@ function renderList(){
   }
   $('list').innerHTML=h;
   $('hint').textContent=c
-    ?'スタート級の最初の種目から順に、各種目で最大10回、○が3回になるまで試技します。到達級は、スタート級から連続して全種目が規定回数に達した最高の級です。1級に到達するにはもしかめ50回以上が必要です。'
+    ?'スタート級の最初の種目から順に、各種目で最大10回、○が上限回数（多くは3回、世界一周は2回、灯台は1回）になるまで試技します。到達級は、スタート級から連続して全種目が規定回数に達した最高の級です。1級に到達するにはもしかめ50回以上が必要です。'
     :'枠をタップで 空→○→✕→空。最大10回の試技のうち規定回数の○で成功、規定回数に届かなくなると失敗です。全種目の成功で合格です。種目は上から順に行ってください。受審する級の1つ下位の級の技量を修得していることが条件です。';
   paintStatus();
 }
@@ -320,7 +320,7 @@ function makePNG(){
     let fs=20;for(;fs>12;fs--){x.font=`600 ${fs}px ${F}`;if(x.measureText(it.name).width<=300)break}
     T(it.name,P+48,y+24,`600 ${fs}px ${F}`,INK);
     x.font=`600 ${fs}px ${F}`;const nw=x.measureText(it.name).width;
-    T(c?'最大3回':'規定'+it.need+'回',P+48+nw+14,y+25,`400 14px ${F}`,MU);
+    T(c?'最大'+it.need+'回':'規定'+it.need+'回',P+48+nw+14,y+25,`400 14px ${F}`,MU);
     const sc=it.s==='p'?GR:it.s==='f'?RD:'#98a2b3',stx=pillText(it);
     if(stx)T(stx,W-P-20,y+24,`700 18px ${F}`,sc,'right');
     const bw=(W-2*P-28-9*8)/10;
